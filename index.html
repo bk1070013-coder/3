@@ -1,1 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>街角的一口入魂：深圳夜市的香豆腐記憶</title>
 
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              pink: '#FF2E63',
+              cyan: '#08D9D6',
+              amber: '#F59E0B',
+              bg: '#0B0D14',
+              card: 'rgba(21, 24, 37, 0.75)'
+            },
+            paper: {
+              bg: '#FAF6F0',
+              card: 'rgba(255, 253, 249, 0.85)',
+              text: '#1E293B',
+              accent: '#D97706'
+            }
+          },
+          animation: {
+            'float-slow': 'float 8s ease-in-out infinite',
+            'steam-1': 'steam 3s ease-out infinite',
+            'steam-2': 'steam 3.8s ease-out infinite 0.6s',
+            'steam-3': 'steam 4.2s ease-out infinite 1.2s',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+              '50%': { transform: 'translateY(-15px) scale(1.05)' },
+            },
+            steam: {
+              '0%': { transform: 'translateY(0) scaleX(1)', opacity: '0' },
+              '30%': { opacity: '0.6' },
+              '100%': { transform: 'translateY(-40px) scaleX(1.8)', opacity: '0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.85' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Drop Cap Styling */
+    .drop-cap::first-letter {
+      font-family: 'Noto Serif TC', serif;
+      float: left;
+      font-size: 3.65rem;
+      line-height: 0.82;
+      padding-top: 4px;
+      padding-right: 12px;
+      padding-bottom: 2px;
+      font-weight: 900;
+      color: #FF2E63;
+    }
+    .light .drop-cap::first-letter {
+      color: #D97706;
+    }
+
+    /* Smooth Highlight Effect */
+    .sentence-highlight {
+      transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    .active-highlight-1 {
+      background-color: rgba(255, 46, 99, 0.25);
+      color: #FF7597 !important;
+      box-shadow: 0 0 12px rgba(255, 46, 99, 0.4);
+    }
+    .light .active-highlight-1 {
+      background-color: rgba(217, 119, 6, 0.2);
+      color: #B45309 !important;
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.25);
+    }
+
+    .active-highlight-2 {
+      background-color: rgba(8, 217, 214, 0.25);
+      color: #56FFF9 !important;
+      box-shadow: 0 0 12px rgba(8, 217, 214, 0.4);
+    }
+    .light .active-highlight-2 {
+      background-color: rgba(13, 148, 136, 0.2);
+      color: #0F766E !important;
+      box-shadow: 0 0 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .active-highlight-3 {
+      background-color: rgba(245, 158, 11, 0.25);
+      color: #FBBF24 !important;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+    .light .active-highlight-3 {
+      background-color: rgba(234, 88, 12, 0.2);
+      color: #C2410C !important;
+      box-shadow: 0 0 10px rgba(234, 88, 12, 0.25);
+    }
+
+    /* Glassmorphism custom blur */
+    .glass-card {
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    /* Hide scrollbar for clean UI */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-neon-bg text-gray-200 transition-colors duration-500 font-sans selection:bg-neon-pink selection:text-white min-h-screen relative overflow-x-hidden">
+
+  <!-- Dynamic Ambient Neon Background Orbs -->
+  <div id="ambient-bg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700">
+    <!-- Pink Orb -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-neon-pink/20 rounded-full blur-[120px] animate-pulse-glow"></div>
+    <!-- Cyan Orb -->
+    <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-neon-cyan/15 rounded-full blur-[140px] animate-float-slow"></div>
+    <!-- Amber Bottom Orb -->
+    <div class="absolute -bottom-32 left-1/4 w-[28rem] h-[28rem] bg-neon-amber/20 rounded-full blur-[130px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Sticky Reading Toolbar -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-neon-bg/80 dark:bg-neon-bg/80 light:bg-paper-bg/90 border-b border-white/10 dark:border-white/10 light:border-slate-200/80 transition-colors duration-500">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Brand / Badge -->
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-neon-pink/15 text-neon-pink dark:text-neon-pink light:bg-amber-100 light:text-amber-800 border border-neon-pink/30 light:border-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-neon-pink light:bg-amber-600 mr-1.5 animate-pulse"></span>
+          深圳夜市 · 盛夏食記
+        </span>
+        <span class="hidden md:inline text-xs text-gray-400 dark:text-gray-400 light:text-slate-500">
+          約 2 分鐘閱讀
+        </span>
+      </div>
+
+      <!-- Controls Group -->
+      <div class="flex items-center space-x-2 sm:space-x-3 text-xs sm:text-sm">
+        
+        <!-- Ambient Sound Sizzle Toggle -->
+        <button id="sizzle-btn" onclick="toggleSizzleSound()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white/5 dark:bg-white/5 light:bg-slate-200/60 hover:bg-white/10 light:hover:bg-slate-300/60 border border-white/10 light:border-slate-300 text-gray-300 dark:text-gray-300 light:text-slate-700 transition-all" title="播放/靜音 夜市煙火音傚">
+          <svg id="sizzle-icon-off" class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+          </svg>
+          <svg id="sizzle-icon-on" class="w-4 h-4 text-neon-pink hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5z"></path>
+          </svg>
+          <span class="hidden sm:inline">街邊滋滋聲</span>
+        </button>
+
+        <!-- Font Size Switcher -->
+        <div class="flex items-center bg-white/5 dark:bg-white/5 light:bg-slate-200/60 rounded-lg p-0.5 border border-white/10 light:border-slate-300">
+          <button onclick="setFontSize('normal')" id="font-normal" class="px-2 py-1 rounded text-xs transition-colors font-medium text-neon-cyan bg-white/10 dark:bg-white/10 light:bg-white">
+            標準
+          </button>
+          <button onclick="setFontSize('comfortable')" id="font-comfortable" class="px-2 py-1 rounded text-xs transition-colors font-medium text-gray-400 hover:text-gray-200 dark:hover:text-white light:text-slate-600">
+            舒適
+          </button>
+          <button onclick="setFontSize('large')" id="font-large" class="px-2 py-1 rounded text-xs transition-colors font-medium text-gray-400 hover:text-gray-200 dark:hover:text-white light:text-slate-600">
+            放大
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white/5 dark:bg-white/5 light:bg-slate-200/60 hover:bg-white/10 light:hover:bg-slate-300/60 border border-white/10 light:border-slate-300 text-gray-300 dark:text-gray-300 light:text-slate-700 transition-all">
+          <span id="theme-icon-dark" class="block">
+            <!-- Moon Icon -->
+            <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </span>
+          <span id="theme-icon-light" class="hidden">
+            <!-- Sun Icon -->
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </span>
+          <span id="theme-text" class="font-medium text-xs sm:text-sm">夜色霓虹</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    
+    <!-- Hero Article Header -->
+    <div class="text-center mb-12 sm:mb-16">
+      
+      <!-- Steaming Tofu Bowl Animated Graphic SVG -->
+      <div class="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
+        <!-- Steam paths -->
+        <div class="absolute -top-3 flex justify-center space-x-2 z-10">
+          <div class="w-1.5 h-7 bg-gradient-to-t from-neon-pink/60 to-transparent rounded-full animate-steam-1"></div>
+          <div class="w-1.5 h-9 bg-gradient-to-t from-neon-cyan/60 to-transparent rounded-full animate-steam-2"></div>
+          <div class="w-1.5 h-8 bg-gradient-to-t from-neon-amber/60 to-transparent rounded-full animate-steam-3"></div>
+        </div>
+
+        <!-- Glowing Bowl SVG Container -->
+        <div class="relative p-4 rounded-full bg-slate-900/40 dark:bg-slate-900/40 light:bg-amber-100/60 border border-white/10 dark:border-white/10 light:border-amber-200/80 shadow-2xl backdrop-blur-md">
+          <svg class="w-14 h-14 text-neon-pink dark:text-neon-pink light:text-amber-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+            <!-- Bowl Shape -->
+            <path d="M12 28C12 40 20 48 32 48C44 48 52 40 52 28H12Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 48L18 54H46L42 48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Crispy Tofu Cubes inside Bowl -->
+            <rect x="20" y="20" width="10" height="10" rx="2" fill="#F59E0B" fill-opacity="0.8" stroke="#F59E0B" stroke-width="1.5"/>
+            <rect x="33" y="18" width="11" height="11" rx="2" fill="#FF2E63" fill-opacity="0.8" stroke="#FF2E63" stroke-width="1.5"/>
+            <rect x="26" y="25" width="12" height="10" rx="2" fill="#08D9D6" fill-opacity="0.8" stroke="#08D9D6" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Subtitle Tag -->
+      <div class="inline-block mb-3">
+        <span class="text-xs uppercase tracking-[0.25em] font-medium text-neon-cyan dark:text-neon-cyan light:text-amber-700">
+          MEMORIES OF SHENZHEN FOOD STALLS
+        </span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-white dark:text-white light:text-slate-900 leading-snug sm:leading-tight mb-4">
+        街角的一口入魂：<br class="sm:hidden">深圳夜市的香豆腐記憶
+      </h1>
+
+      <!-- Meta Bar -->
+      <div class="flex items-center justify-center space-x-4 text-xs sm:text-sm text-gray-400 dark:text-gray-400 light:text-slate-500 font-sans mt-4">
+        <span class="flex items-center">
+          <svg class="w-4 h-4 mr-1 text-neon-pink light:text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          中國深圳 · 夜市
+        </span>
+        <span>•</span>
+        <span class="flex items-center">
+          <svg class="w-4 h-4 mr-1 text-neon-amber light:text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          暑假旅途札記
+        </span>
+      </div>
+    </div>
+
+    <!-- Interactive Sensory Keyword Pills Bar -->
+    <div class="mb-8">
+      <p class="text-xs font-medium text-center text-gray-400 dark:text-gray-400 light:text-slate-500 uppercase tracking-widest mb-3">
+        點擊體驗感官焦點導覽
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <button onclick="highlightSensory(1)" id="pill-1" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-neon-pink/40 bg-neon-pink/10 hover:bg-neon-pink/20 text-neon-pink dark:text-neon-pink light:bg-amber-100 light:border-amber-300 light:text-amber-800 transition-all flex items-center space-x-1.5">
+          <span>奇特氣味 ➔ 外酥內嫩</span>
+        </button>
+        <button onclick="highlightSensory(2)" id="pill-2" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-neon-cyan/40 bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan dark:text-neon-cyan light:bg-teal-50 light:border-teal-300 light:text-teal-800 transition-all flex items-center space-x-1.5">
+          <span>火候淬鍊 ➔ 包容創新</span>
+        </button>
+        <button onclick="highlightSensory(3)" id="pill-3" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-neon-amber/40 bg-neon-amber/10 hover:bg-neon-amber/20 text-neon-amber dark:text-neon-amber light:bg-orange-50 light:border-orange-300 light:text-orange-800 transition-all flex items-center space-x-1.5">
+          <span>摩天大樓 ➔ 煙火街角</span>
+        </button>
+        <button onclick="clearHighlights()" id="pill-clear" class="px-2.5 py-1.5 rounded-full text-xs font-medium border border-gray-600 bg-gray-800/40 text-gray-400 hover:text-white dark:border-gray-700 dark:text-gray-400 light:bg-slate-200 light:border-slate-300 light:text-slate-600 hidden transition-all">
+          清除標示
+        </button>
+      </div>
+    </div>
+
+    <!-- Editorial Glass Card Wrapping Essay -->
+    <article class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 bg-neon-card dark:bg-neon-card light:bg-paper-card border border-white/10 dark:border-white/10 light:border-slate-200/90 shadow-2xl transition-colors duration-500">
+      
+      <!-- Reading Container with Adjustable Font Size -->
+      <div id="essay-content" class="text-base sm:text-lg leading-[2.1] sm:leading-[2.2] tracking-normal text-gray-300 dark:text-gray-300 light:text-slate-800 font-sans space-y-8 transition-all duration-300">
+        
+        <!-- Paragraph 1 -->
+        <p id="p1" class="drop-cap text-justify">
+          <span id="s1-1" class="sentence-highlight">霓虹流轉的深圳夜市，空氣中瀰漫著城市的蓬勃與熱氣。</span><span id="s1-2" class="sentence-highlight">這趟暑假之旅最深刻的烙印，莫過於在喧囂街角遇見的那碗熱氣騰騰的香豆腐。</span><span id="s1-3" class="sentence-highlight">起初遠遠聞其奇特氣味，心中尚存一絲疑慮；</span><span id="s1-4" class="sentence-highlight">然而當金黃酥脆的豆腐入口，外皮破裂的細碎聲響在齒間炸開，濃郁醬汁與蒜香瞬間席捲味蕾，外酥內嫩的極致口感頓時顛覆了所有想像。</span>
+        </p>
+
+        <!-- Paragraph 2 -->
+        <p id="p2" class="text-justify">
+          <span id="s2-1" class="sentence-highlight">這不單是一道在地小吃，更是觸摸這座城市脈動的鑰匙。</span><span id="s2-2" class="sentence-highlight">看似平凡無奇的豆腐，經由火候淬鍊與秘製調味，煥發出令人驚豔的生命力，正如深圳這座年輕都市，在包容與創新中展現無限可能。</span><span id="s2-3" class="sentence-highlight">在層次豐富的美味中，我嚐到了熱情，也體會到打破偏見後的驚喜。</span>
+        </p>
+
+        <!-- Editorial Pull-Quote Highlight Box -->
+        <blockquote class="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-neon-pink/10 via-neon-cyan/5 to-neon-amber/10 dark:from-neon-pink/15 dark:via-transparent dark:to-neon-amber/15 light:from-amber-50 light:via-orange-50/50 light:to-amber-100/60 border-l-4 border-neon-pink dark:border-neon-pink light:border-amber-600 shadow-lg relative overflow-hidden">
+          <div class="absolute -right-4 -bottom-6 text-white/5 dark:text-white/5 light:text-amber-900/10 text-9xl font-serif pointer-events-none select-none">
+            ”
+          </div>
+          <p class="font-serif text-lg sm:text-xl md:text-2xl font-bold leading-relaxed text-white dark:text-white light:text-slate-900 italic relative z-10">
+            「看似平凡無奇的豆腐，經由火候淬鍊與秘製調味，煥發出令人驚豔的生命力，正如深圳這座年輕都市，在包容與創新中展現無限可能。」
+          </p>
+          <footer class="mt-4 text-xs sm:text-sm font-sans tracking-widest text-neon-cyan dark:text-neon-cyan light:text-amber-700 font-semibold uppercase">
+            — 城市美味與靈魂的交響
+          </footer>
+        </blockquote>
+
+        <!-- Paragraph 3 -->
+        <p id="p3" class="text-justify">
+          <span id="s3-1" class="sentence-highlight">每當回想起這個暑假，最先浮現的不是矗立雲霄的摩天大樓，而是煙火氣繚繞的街角，以及那一口入魂的香豆腐。</span><span id="s3-2" class="sentence-highlight">它用最純粹的滋味，將遠行的歡愉永遠凝固在歲月裡，成為我記憶中最鮮活、最難忘的一頁。</span>
+        </p>
+
+      </div>
+
+    </article>
+
+    <!-- Sensory Experience Breakdown Grid -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-5">
+      
+      <!-- Card 1 -->
+      <div class="p-6 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 shadow-xl hover:border-neon-pink/40 transition-all duration-300 group">
+        <div class="w-10 h-10 rounded-xl bg-neon-pink/20 light:bg-amber-100 flex items-center justify-center text-neon-pink light:text-amber-700 mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-white dark:text-white light:text-slate-900 mb-2">極致味覺炸裂</h3>
+        <p class="text-xs sm:text-sm text-gray-400 dark:text-gray-400 light:text-slate-600 leading-relaxed">
+          從最初聞之怯步的奇特氣味，到齒間碎裂的金黃酥脆與蒜香爆發，呈現外酥內嫩的震撼層次。
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="p-6 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 shadow-xl hover:border-neon-cyan/40 transition-all duration-300 group">
+        <div class="w-10 h-10 rounded-xl bg-neon-cyan/20 light:bg-teal-100 flex items-center justify-center text-neon-cyan light:text-teal-700 mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-white dark:text-white light:text-slate-900 mb-2">城市包容脈動</h3>
+        <p class="text-xs sm:text-sm text-gray-400 dark:text-gray-400 light:text-slate-600 leading-relaxed">
+          平凡豆腐經火候淬鍊，映射深圳這座年輕都市在包容與創新中所爆發出的驚人生命力。
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="p-6 rounded-2xl bg-white/5 dark:bg-white/5 light:bg-white border border-white/10 dark:border-white/10 light:border-slate-200 shadow-xl hover:border-neon-amber/40 transition-all duration-300 group">
+        <div class="w-10 h-10 rounded-xl bg-neon-amber/20 light:bg-orange-100 flex items-center justify-center text-neon-amber light:text-orange-700 mb-4 group-hover:scale-110 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="font-serif font-bold text-lg text-white dark:text-white light:text-slate-900 mb-2">煙火歲月凝固</h3>
+        <p class="text-xs sm:text-sm text-gray-400 dark:text-gray-400 light:text-slate-600 leading-relaxed">
+          勝過摩天大樓的，是街角那抹煙火氣。一口入魂的純粹滋味，永遠凝固暑假遠行的歡愉。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Editorial Footer & Sharing -->
+    <footer class="mt-16 text-center border-t border-white/10 dark:border-white/10 light:border-slate-300 pt-8">
+      <div class="flex items-center justify-center space-x-4 mb-4">
+        <button onclick="copyEssayLink()" class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 dark:bg-white/5 light:bg-slate-200 light:hover:bg-slate-300 text-xs sm:text-sm font-medium text-gray-300 dark:text-gray-300 light:text-slate-700 transition-all border border-white/10 light:border-slate-300">
+          <svg class="w-4 h-4 text-neon-pink light:text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+          </svg>
+          <span>複製文章連結</span>
+        </button>
+      </div>
+      <p class="text-xs text-gray-400 dark:text-gray-400 light:text-slate-500 font-sans">
+        © 盛夏食記 · 深圳夜市香豆腐隨筆展演
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-neon-pink text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2 text-sm font-medium">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-msg">連結已成功複製！</span>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Theme Switcher State
+    let isDark = true;
+
+    function toggleTheme() {
+      isDark = !isDark;
+      const html = document.documentElement;
+      const themeText = document.getElementById('theme-text');
+      const darkIcon = document.getElementById('theme-icon-dark');
+      const lightIcon = document.getElementById('theme-icon-light');
+
+      if (isDark) {
+        html.classList.add('dark');
+        html.classList.remove('light');
+        document.body.classList.replace('bg-paper-bg', 'bg-neon-bg');
+        document.body.classList.replace('text-paper-text', 'text-gray-200');
+        themeText.innerText = '夜色霓虹';
+        darkIcon.classList.remove('hidden');
+        lightIcon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.replace('bg-neon-bg', 'bg-paper-bg');
+        document.body.classList.replace('text-gray-200', 'text-paper-text');
+        themeText.innerText = '暖陽紙本';
+        darkIcon.classList.add('hidden');
+        lightIcon.classList.remove('hidden');
+      }
+    }
+
+    // Font Size Switcher
+    function setFontSize(size) {
+      const essayContainer = document.getElementById('essay-content');
+      const btnNormal = document.getElementById('font-normal');
+      const btnComfortable = document.getElementById('font-comfortable');
+      const btnLarge = document.getElementById('font-large');
+
+      // Reset button styles
+      [btnNormal, btnComfortable, btnLarge].forEach(btn => {
+        btn.className = 'px-2 py-1 rounded text-xs transition-colors font-medium text-gray-400 hover:text-gray-200 dark:hover:text-white light:text-slate-600';
+      });
+
+      if (size === 'normal') {
+        essayContainer.className = 'text-base sm:text-lg leading-[2.1] sm:leading-[2.2] tracking-normal text-gray-300 dark:text-gray-300 light:text-slate-800 font-sans space-y-8 transition-all duration-300';
+        btnNormal.className = 'px-2 py-1 rounded text-xs transition-colors font-medium text-neon-cyan bg-white/10 dark:bg-white/10 light:bg-white';
+      } else if (size === 'comfortable') {
+        essayContainer.className = 'text-lg sm:text-xl leading-[2.2] sm:leading-[2.3] tracking-normal text-gray-300 dark:text-gray-300 light:text-slate-800 font-sans space-y-9 transition-all duration-300';
+        btnComfortable.className = 'px-2 py-1 rounded text-xs transition-colors font-medium text-neon-cyan bg-white/10 dark:bg-white/10 light:bg-white';
+      } else if (size === 'large') {
+        essayContainer.className = 'text-xl sm:text-2xl leading-[2.3] sm:leading-[2.4] tracking-normal text-gray-300 dark:text-gray-300 light:text-slate-800 font-sans space-y-10 transition-all duration-300';
+        btnLarge.className = 'px-2 py-1 rounded text-xs transition-colors font-medium text-neon-cyan bg-white/10 dark:bg-white/10 light:bg-white';
+      }
+    }
+
+    // Sensory Keyword Highlight logic
+    function highlightSensory(index) {
+      clearHighlights();
+      document.getElementById('pill-clear').classList.remove('hidden');
+
+      if (index === 1) {
+        // Highlight Paragraph 1 taste transformation
+        document.getElementById('s1-3').classList.add('active-highlight-1');
+        document.getElementById('s1-4').classList.add('active-highlight-1');
+        document.getElementById('p1').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (index === 2) {
+        // Highlight Paragraph 2 urban philosophy
+        document.getElementById('s2-2').classList.add('active-highlight-2');
+        document.getElementById('s2-3').classList.add('active-highlight-2');
+        document.getElementById('p2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (index === 3) {
+        // Highlight Paragraph 3 nostalgia
+        document.getElementById('s3-1').classList.add('active-highlight-3');
+        document.getElementById('s3-2').classList.add('active-highlight-3');
+        document.getElementById('p3').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function clearHighlights() {
+      const highlighted = document.querySelectorAll('.sentence-highlight');
+      highlighted.forEach(el => {
+        el.classList.remove('active-highlight-1', 'active-highlight-2', 'active-highlight-3');
+      });
+      document.getElementById('pill-clear').classList.add('hidden');
+    }
+
+    // Web Audio Synthesizer for Ambient Night Market Sizzle
+    let audioCtx = null;
+    let isSizzling = false;
+    let sizzleNode = null;
+    let gainNode = null;
+
+    function toggleSizzleSound() {
+      const btnOff = document.getElementById('sizzle-icon-off');
+      const btnOn = document.getElementById('sizzle-icon-on');
+
+      if (!isSizzling) {
+        startSizzleSound();
+        btnOff.classList.add('hidden');
+        btnOn.classList.remove('hidden');
+        showToast('已開啟夜市街頭煙火音效');
+      } else {
+        stopSizzleSound();
+        btnOff.classList.remove('hidden');
+        btnOn.classList.add('hidden');
+        showToast('已關閉音效');
+      }
+    }
+
+    function startSizzleSound() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Generate filtered pink noise simulating oil sizzling
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+        data[i] *= 0.11;
+        b6 = white * 0.115926;
+      }
+
+      sizzleNode = audioCtx.createBufferSource();
+      sizzleNode.buffer = buffer;
+      sizzleNode.loop = true;
+
+      // Highpass & Bandpass filter for sizzle frequency
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 3500;
+      filter.Q.value = 0.8;
+
+      gainNode = audioCtx.createGain();
+      gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+      sizzleNode.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      sizzleNode.start();
+      isSizzling = true;
+    }
+
+    function stopSizzleSound() {
+      if (sizzleNode) {
+        sizzleNode.stop();
+        sizzleNode.disconnect();
+        sizzleNode = null;
+      }
+      isSizzling = false;
+    }
+
+    // Copy Essay Link & Toast Notification
+    function copyEssayLink() {
+      const dummy = document.createElement('input');
+      document.body.appendChild(dummy);
+      dummy.value = window.location.href;
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast('文章連結已成功複製到剪貼簿！');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
