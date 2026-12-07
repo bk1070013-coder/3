@@ -1,424 +1,240 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>作業03：雙骰大富翁（幸運技能版）</title>
+  <title>杜志壕的遊戲基地 | Game Lobby</title>
   <style>
+    :root {
+      --bg-color: #0b0e14;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1a2235 0%, #0b0e14 75%);
+      --card-bg: #151b28;
+      --card-border: #2a364f;
+      --text-primary: #f0f6fc;
+      --text-secondary: #8b949e;
+      --accent-cyan: #00f2fe;
+      --accent-purple: #a855f7;
+      --btn-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --btn-gradient-alt: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background-color: #f4f6f9;
-      color: #24292e;
-      line-height: 1.6;
-      margin: 0;
-      padding: 20px;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
+      background-color: var(--bg-color);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      padding: 32px 40px;
-    }
+
+    /* 頂部大廳標題區 */
     header {
-      border-bottom: 2px solid #eaecef;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+      text-align: center;
+      margin-bottom: 50px;
     }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 1.8rem;
-      color: #1a202c;
-    }
-    .meta {
-      font-size: 0.9rem;
-      color: #6a737d;
-    }
-    h2 {
-      font-size: 1.3rem;
-      color: #2b6cb0;
-      margin-top: 28px;
-      margin-bottom: 12px;
-      border-left: 4px solid #3182ce;
-      padding-left: 10px;
-    }
-    .cell-badge {
+
+    .badge {
       display: inline-block;
-      background-color: #edf2f7;
-      color: #4a5568;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      border-radius: 20px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
     }
-    pre {
-      margin: 0;
-      padding: 18px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: 0.92rem;
-      line-height: 1.5;
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff, #00f2fe, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 242, 254, 0.2);
+      margin-bottom: 12px;
     }
-    .code-block {
-      background-color: #1e1e1e;
-      color: #d4d4d4;
-      border: 1px solid #333;
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
     }
-    .output-block {
-      background-color: #f8fafc;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
+
+    /* 遊戲卡片容器 */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      width: 100%;
+      max-width: 860px;
     }
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .container {
-        box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
+
+    /* 單張遊戲卡片 */
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--btn-gradient);
+      opacity: 0.8;
+    }
+
+    .game-card.purple::before {
+      background: var(--btn-gradient-alt);
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 15px 35px rgba(0, 242, 254, 0.15);
+    }
+
+    .game-card.purple:hover {
+      border-color: var(--accent-purple);
+      box-shadow: 0 15px 35px rgba(168, 85, 247, 0.2);
+    }
+
+    .game-icon {
+      font-size: 3.5rem;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.2));
+    }
+
+    .game-tag {
+      font-size: 12px;
+      color: var(--accent-cyan);
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .game-card.purple .game-tag {
+      color: #d8b4fe;
+    }
+
+    .game-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .game-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* 開始遊玩按鈕 */
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #0b0e14;
+      background: var(--btn-gradient);
+      border-radius: 10px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+    }
+
+    .game-card.purple .play-btn {
+      color: #ffffff;
+      background: var(--btn-gradient-alt);
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 頁尾資訊 */
+    footer {
+      margin-top: 60px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🎲 作業03：雙骰大富翁（幸運技能版）</h1>
-      <div class="meta">檔案來源：作業03_猜拳.ipynb ｜ 執行環境：Python 3 (Google Colab)</div>
-    </header>
 
-    <section>
-      <h2>一、 程式原始碼</h2>
-      <div class="cell-badge">In [4]:</div>
-      <pre class="code-block"><code>import random
+  <header>
+    <div class="badge">ARCADE LOBBY • 線上遊戲大廳</div>
+    <h1>杜志壕的遊戲基地</h1>
+    <p>選擇一款下方遊戲，立即展開刺激的電腦對決！</p>
+  </header>
 
-# ==========================================
-# 遊戲設定與地圖初始化
-# ==========================================
-BOARD_SIZE = 10  # 一圈 10 格
-TARGET_LAPS = 2  # 跑完 2 圈奪冠 (總步數達 20 步)
+  <main class="game-grid">
+    <!-- 卡片 1：猜拳終極大對決 -->
+    <article class="game-card">
+      <div>
+        <div class="game-icon">✌️✊🖐️</div>
+        <div class="game-tag">作業 03 • 策略心理戰</div>
+        <h2 class="game-title">猜拳終極大對決</h2>
+        <p class="game-desc">
+          經典剪刀、石頭、布終極對決！考驗你的直覺與預判能力，看你能否在瞬息萬變的出拳中擊敗電腦對手。
+        </p>
+      </div>
+      <a href="rps.html" class="play-btn">▶ 開始遊玩</a>
+    </article>
 
-# 地圖格子設計 (索引 0~9)
-BOARD_MAP = [
-    &quot;🏁 起點&quot;,      # 0
-    &quot;💰 許願池&quot;,    # 1 (前進 1 步)
-    &quot;🌲 森林小徑&quot;,  # 2 (無事發生)
-    &quot;❓ 機會&quot;,      # 3 (隨機前進或後退)
-    &quot;⛰️ 迷霧山谷&quot;,  # 4 (無事發生)
-    &quot;⚡ 命運&quot;,      # 5 (隨機獲得技能或退後)
-    &quot;💰 許願池&quot;,    # 6 (前進 1 步)
-    &quot;🏰 古老城堡&quot;,  # 7 (無事發生)
-    &quot;❓ 機會&quot;,      # 8 (隨機前進或後退)
-    &quot;⚡ 命運&quot;       # 9 (隨機獲得技能或退後)
-]
+    <!-- 卡片 2：擲雙骰子大對決 -->
+    <article class="game-card purple">
+      <div>
+        <div class="game-icon">🎲🎲</div>
+        <div class="game-tag">作業 04 • 運氣大考驗</div>
+        <h2 class="game-title">擲雙骰子大對決</h2>
+        <p class="game-desc">
+          同時擲出兩顆幸運骰子與電腦一較高下！點數總和決定勝負，快來測試今天誰才是真正的骰子之王。
+        </p>
+      </div>
+      <a href="dice.html" class="play-btn">▶ 開始遊玩</a>
+    </article>
+  </main>
 
-# 玩家狀態
-p_pos = 0
-p_skills = {&quot;魔法紫&quot;: 1, &quot;星空藍&quot;: 1, &quot;勇氣紅&quot;: 1, &quot;幸運金&quot;: 1} # 每種技能初始各有 1 次使用機會
-active_buffs = {&quot;魔法紫&quot;: 0, &quot;星空藍&quot;: 0, &quot;勇氣紅&quot;: 0, &quot;幸運金&quot;: 0} # 記錄技能剩餘有效回合數
+  <footer>
+    © 2026 杜志壕的遊戲基地 | Powered by GitHub Pages
+  </footer>
 
-# 電腦狀態
-c_pos = 0
-
-def get_location_info(pos):
-    lap = (pos // BOARD_SIZE) + 1
-    tile_idx = pos % BOARD_SIZE
-    return lap, tile_idx, BOARD_MAP[tile_idx]
-
-def trigger_tile_event(who, pos):
-    &quot;&quot;&quot;處理踩到特殊格子的事件&quot;&quot;&quot;
-    tile_idx = pos % BOARD_SIZE
-    tile_name = BOARD_MAP[tile_idx]
-
-    if &quot;許願池&quot; in tile_name:
-        print(f&quot;✨ {who} 踩到了【許願池】，獲得祝福額外前進 1 步！&quot;)
-        pos += 1
-    elif &quot;機會&quot; in tile_name:
-        event = random.choice([&quot;forward&quot;, &quot;backward&quot;])
-        if event == &quot;forward&quot;:
-            print(f&quot;🍀 {who} 抽中【機會】：順風順水，額外前進 2 步！&quot;)
-            pos += 2
-        else:
-            print(f&quot;🍌 {who} 抽中【機會】：踩到香蕉皮，後退 1 步！&quot;)
-            pos = max(0, pos - 1)
-    elif &quot;命運&quot; in tile_name:
-        event = random.choice([&quot;boost&quot;, &quot;trap&quot;])
-        if event == &quot;boost&quot;:
-            print(f&quot;🌟 {who} 觸發【命運】：神明眷顧，直接前進 3 步！&quot;)
-            pos += 3
-        else:
-            print(f&quot;🕳️ {who} 觸發【命運】：掉進陷阱，後退 2 步！&quot;)
-            pos = max(0, pos - 2)
-    return pos
-
-# ==========================================
-# 遊戲主程式開始
-# ==========================================
-print(&quot;=&quot; * 55)
-print(&quot;🎲 歡迎來到【雙骰大富翁：幸運技能版】 🎲&quot;)
-print(f&quot;📜 規則：每圈 {BOARD_SIZE} 格，率先跑完 {TARGET_LAPS} 圈（共 {BOARD_SIZE * TARGET_LAPS} 步）奪冠！&quot;)
-print(&quot;🔮 贏家可依「總點數的一半（無條件進位）」前進步數，豹子贏家額外多走 2 步！&quot;)
-print(&quot;=&quot; * 55)
-
-round_num = 1
-
-while p_pos &lt; BOARD_SIZE * TARGET_LAPS and c_pos &lt; BOARD_SIZE * TARGET_LAPS:
-    print(f&quot;\n==================== 第 {round_num} 回合 ====================&quot;)
-    p_lap, _, p_tile = get_location_info(p_pos)
-    c_lap, _, c_tile = get_location_info(c_pos)
-    print(f&quot;🧑 玩家位置：第 {p_lap} 圈 - {p_tile} (總進度: {p_pos}/{BOARD_SIZE * TARGET_LAPS})&quot;)
-    print(f&quot;💻 電腦位置：第 {c_lap} 圈 - {c_tile} (總進度: {c_pos}/{BOARD_SIZE * TARGET_LAPS})&quot;)
-
-    # 顯示目前啟動中的技能狀態
-    active_list = [f&quot;{k}(剩{v}回合)&quot; for k, v in active_buffs.items() if v &gt; 0]
-    if active_list:
-        print(f&quot;🔥 目前生效技能：{&#x27;, &#x27;.join(active_list)}&quot;)
-
-    # 玩家選擇是否發動技能
-    available_skills = [k for k, v in p_skills.items() if v &gt; 0]
-    if available_skills:
-        print(&quot;\n🎒 你擁有的未使用技能：&quot;)
-        for idx, sk in enumerate(available_skills, 1):
-            desc = {
-                &quot;魔法紫&quot;: &quot;持續3回合，一顆骰子保證6點&quot;,
-                &quot;星空藍&quot;: &quot;持續1回合，必定擲出豹子&quot;,
-                &quot;勇氣紅&quot;: &quot;持續1回合，若電腦獲勝則抵銷不前進&quot;,
-                &quot;幸運金&quot;: &quot;持續3回合，電腦擲出豹子強制重擲&quot;
-            }[sk]
-            print(f&quot;  [{idx}] {sk} ({desc})&quot;)
-        print(&quot;  [0] 不使用技能，直接擲骰&quot;)
-
-        choice = input(&quot;👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：&quot;).strip()
-        if choice.isdigit() and 1 &lt;= int(choice) &lt;= len(available_skills):
-            selected_skill = available_skills[int(choice) - 1]
-            p_skills[selected_skill] -= 1
-            # 設定技能持續回合數
-            duration = 3 if selected_skill in [&quot;魔法紫&quot;, &quot;幸運金&quot;] else 1
-            active_buffs[selected_skill] = duration
-            print(f&quot;⚡ 你發動了【{selected_skill}】！（生效 {duration} 回合）&quot;)
-    else:
-        input(&quot;\n👉 所有技能皆已使用完畢，請按 Enter 鍵擲骰子...&quot;)
-
-    # --- 1. 玩家擲骰邏輯 (套用魔法紫、星空藍) ---
-    if active_buffs[&quot;星空藍&quot;] &gt; 0:
-        # 星空藍：必定豹子，點數隨機
-        val = random.randint(1, 6)
-        p_d1, p_d2 = val, val
-        print(&quot;🌌 【星空藍】發威！玩家必定擲出豹子！&quot;)
-    elif active_buffs[&quot;魔法紫&quot;] &gt; 0:
-        # 魔法紫：其中一顆保證 6 點，另一顆隨機
-        p_d1 = 6
-        p_d2 = random.randint(1, 6)
-        print(&quot;🔮 【魔法紫】發威！玩家其中一顆骰子保證為 6 點！&quot;)
-    else:
-        p_d1 = random.randint(1, 6)
-        p_d2 = random.randint(1, 6)
-
-    # --- 2. 電腦擲骰邏輯 (套用幸運金) ---
-    c_d1 = random.randint(1, 6)
-    c_d2 = random.randint(1, 6)
-    if active_buffs[&quot;幸運金&quot;] &gt; 0:
-        while c_d1 == c_d2:
-            print(f&quot;🪙 【幸運金】發威！電腦擲出了豹子 [{c_d1},{c_d2}]，強制重擲！&quot;)
-            c_d1 = random.randint(1, 6)
-            c_d2 = random.randint(1, 6)
-
-    p_total = p_d1 + p_d2
-    c_total = c_d1 + c_d2
-    p_baozi = (p_d1 == p_d2)
-    c_baozi = (c_d1 == c_d2)
-
-    print(f&quot;\n🎲 擲骰結果：&quot;)
-    print(f&quot;🧑 玩家：[{p_d1}] + [{p_d2}] = {p_total} {&#x27;🔥【豹子】&#x27; if p_baozi else &#x27;&#x27;}&quot;)
-    print(f&quot;💻 電腦：[{c_d1}] + [{c_d2}] = {c_total} {&#x27;🔥【豹子】&#x27; if c_baozi else &#x27;&#x27;}&quot;)
-
-    # --- 3. 勝負與移動步數計算 ---
-    winner = None
-    bonus_steps = 0
-
-    if p_baozi and not c_baozi:
-        winner = &quot;player&quot;
-        bonus_steps = 2
-        print(&quot;🎉 玩家豹子通殺！&quot;)
-    elif c_baozi and not p_baozi:
-        winner = &quot;computer&quot;
-        bonus_steps = 2
-        print(&quot;😱 電腦豹子通殺！&quot;)
-    else:
-        if p_total &gt; c_total:
-            winner = &quot;player&quot;
-            print(&quot;🎉 玩家點數獲勝！&quot;)
-        elif c_total &gt; p_total:
-            winner = &quot;computer&quot;
-            print(&quot;😱 電腦點數獲勝！&quot;)
-        else:
-            print(&quot;🤝 雙方平手，本回合無人移動！&quot;)
-
-    # --- 4. 執行移動與地圖事件 ---
-    if winner == &quot;player&quot;:
-        steps = (p_total + 1) // 2 + bonus_steps
-        print(f&quot;🏃 玩家前進 {steps} 步！&quot;)
-        p_pos += steps
-        p_pos = trigger_tile_event(&quot;玩家&quot;, p_pos)
-    elif winner == &quot;computer&quot;:
-        # 檢查勇氣紅是否生效
-        if active_buffs[&quot;勇氣紅&quot;] &gt; 0:
-            print(&quot;🛡️ 【勇氣紅】發威！成功抵銷電腦的勝場，電腦原地不動！&quot;)
-        else:
-            steps = (c_total + 1) // 2 + bonus_steps
-            print(f&quot;🤖 電腦前進 {steps} 步！&quot;)
-            c_pos += steps
-            c_pos = trigger_tile_event(&quot;電腦&quot;, c_pos)
-
-    # --- 5. 扣除技能剩餘回合數 ---
-    for sk in active_buffs:
-        if active_buffs[sk] &gt; 0:
-            active_buffs[sk] -= 1
-
-    round_num += 1
-
-# ==========================================
-# 最終冠軍結算
-# ==========================================
-print(&quot;\n&quot; + &quot;=&quot; * 55)
-if p_pos &gt;= BOARD_SIZE * TARGET_LAPS:
-    print(&quot;🏆 恭喜玩家率先跑完 2 圈，成為大富翁骰子王！&quot;)
-else:
-    print(&quot;💀 電腦率先跑完 2 圈奪冠，下次再來挑戰吧！&quot;)
-print(&quot;=&quot; * 55)</code></pre>
-    </section>
-
-    <section>
-      <h2>二、 程式執行結果</h2>
-      <div class="cell-badge">Out [4]:</div>
-      <pre class="output-block"><code>=======================================================
-🎲 歡迎來到【雙骰大富翁：幸運技能版】 🎲
-📜 規則：每圈 10 格，率先跑完 2 圈（共 20 步）奪冠！
-🔮 贏家可依「總點數的一半（無條件進位）」前進步數，豹子贏家額外多走 2 步！
-=======================================================
-
-==================== 第 1 回合 ====================
-🧑 玩家位置：第 1 圈 - 🏁 起點 (總進度: 0/20)
-💻 電腦位置：第 1 圈 - 🏁 起點 (總進度: 0/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[1] + [1] = 2 🔥【豹子】
-💻 電腦：[1] + [5] = 6 
-🎉 玩家豹子通殺！
-🏃 玩家前進 3 步！
-🍌 玩家 抽中【機會】：踩到香蕉皮，後退 1 步！
-
-==================== 第 2 回合 ====================
-🧑 玩家位置：第 1 圈 - 🌲 森林小徑 (總進度: 2/20)
-💻 電腦位置：第 1 圈 - 🏁 起點 (總進度: 0/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[3] + [1] = 4 
-💻 電腦：[1] + [6] = 7 
-😱 電腦點數獲勝！
-🤖 電腦前進 4 步！
-
-==================== 第 3 回合 ====================
-🧑 玩家位置：第 1 圈 - 🌲 森林小徑 (總進度: 2/20)
-💻 電腦位置：第 1 圈 - ⛰️ 迷霧山谷 (總進度: 4/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[1] + [2] = 3 
-💻 電腦：[6] + [1] = 7 
-😱 電腦點數獲勝！
-🤖 電腦前進 4 步！
-🍌 電腦 抽中【機會】：踩到香蕉皮，後退 1 步！
-
-==================== 第 4 回合 ====================
-🧑 玩家位置：第 1 圈 - 🌲 森林小徑 (總進度: 2/20)
-💻 電腦位置：第 1 圈 - 🏰 古老城堡 (總進度: 7/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[4] + [5] = 9 
-💻 電腦：[6] + [1] = 7 
-🎉 玩家點數獲勝！
-🏃 玩家前進 5 步！
-
-==================== 第 5 回合 ====================
-🧑 玩家位置：第 1 圈 - 🏰 古老城堡 (總進度: 7/20)
-💻 電腦位置：第 1 圈 - 🏰 古老城堡 (總進度: 7/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[5] + [6] = 11 
-💻 電腦：[6] + [1] = 7 
-🎉 玩家點數獲勝！
-🏃 玩家前進 6 步！
-🍀 玩家 抽中【機會】：順風順水，額外前進 2 步！
-
-==================== 第 6 回合 ====================
-🧑 玩家位置：第 2 圈 - ⚡ 命運 (總進度: 15/20)
-💻 電腦位置：第 1 圈 - 🏰 古老城堡 (總進度: 7/20)
-
-🎒 你擁有的未使用技能：
-  [1] 魔法紫 (持續3回合，一顆骰子保證6點)
-  [2] 星空藍 (持續1回合，必定擲出豹子)
-  [3] 勇氣紅 (持續1回合，若電腦獲勝則抵銷不前進)
-  [4] 幸運金 (持續3回合，電腦擲出豹子強制重擲)
-  [0] 不使用技能，直接擲骰
-👉 請輸入要發動的技能編號 (直接按 Enter 跳過)：
-
-🎲 擲骰結果：
-🧑 玩家：[1] + [1] = 2 🔥【豹子】
-💻 電腦：[5] + [4] = 9 
-🎉 玩家豹子通殺！
-🏃 玩家前進 3 步！
-🍀 玩家 抽中【機會】：順風順水，額外前進 2 步！
-
-=======================================================
-🏆 恭喜玩家率先跑完 2 圈，成為大富翁骰子王！
-=======================================================
-</code></pre>
-    </section>
-  </div>
 </body>
 </html>
