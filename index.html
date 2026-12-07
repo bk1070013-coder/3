@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的遊戲基地</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #090b18;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 背景光效 */
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #653cff;
+    filter: blur(180px);
+    opacity: 0.18;
+    top: -200px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #00d9ff;
+    filter: blur(180px);
+    opacity: 0.12;
+    bottom: -200px;
+    right: -100px;
+    z-index: -1;
+}
+
+/* 頁首 */
+header {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.logo {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #00e5ff, #9b75ff, #ff55c8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #a5abc8;
+    margin-top: 15px;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 8px 18px;
+    border: 1px solid #334568;
+    border-radius: 30px;
+    color: #61f7c5;
+    font-size: 13px;
+    background: #101a2a;
+}
+
+/* 遊戲區域 */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 28px;
+    border-left: 4px solid #00d9ff;
+    padding-left: 14px;
+}
+
+/* 卡片排列 */
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.game-card {
+    background: linear-gradient(
+        145deg,
+        rgba(30, 39, 70, 0.95),
+        rgba(15, 19, 39, 0.98)
+    );
+    border: 1px solid #34466d;
+    border-radius: 22px;
+    padding: 35px 30px;
+    text-align: center;
+    transition: 0.35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: #00d9ff;
+    box-shadow: 0 15px 45px rgba(0, 217, 255, 0.18);
+}
+
+.game-icon {
+    font-size: 85px;
+    margin-bottom: 22px;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(0, 217, 255, 0.3));
+}
+
+.game-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.game-card p {
+    color: #aab2ce;
+    font-size: 15px;
+    line-height: 1.9;
+    min-height: 60px;
+    margin-bottom: 28px;
+}
+
+.tag {
+    display: inline-block;
+    color: #7eeeff;
+    background: rgba(0, 217, 255, 0.1);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* 遊戲按鈕 */
+.play-btn {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(90deg, #087eff, #8a4dff);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background: linear-gradient(90deg, #00cfff, #b14dff);
+    box-shadow: 0 0 25px rgba(85, 120, 255, 0.5);
+    transform: scale(1.03);
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 60px 20px 30px;
+    color: #6d7696;
+    font-size: 13px;
+}
+
+/* 手機版 */
+@media (max-width: 700px) {
+    header {
+        padding-top: 55px;
+    }
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        padding: 30px 22px;
+    }
+
+    .logo {
+        font-size: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮</div>
+
+    <h1>玩家的遊戲基地</h1>
+
+    <p class="subtitle">
+        WELCOME TO MY GAMING WORLD
+    </p>
+
+    <div class="status">
+        ● SYSTEM ONLINE ｜ 遊戲大廳已啟動
+    </div>
+</header>
+
+<main>
+
+    <h2 class="section-title">⚡ 選擇你的遊戲</h2>
+
+    <div class="game-container">
+
+        <!-- 猜拳遊戲 -->
+        <div class="game-card">
+
+            <span class="game-icon">✊</span>
+
+            <span class="tag">CHALLENGE 01</span>
+
+            <h3>猜拳終極大對決</h3>
+
+            <p>
+                石頭、剪刀、布！<br>
+                與電腦展開刺激的猜拳對決，
+                運用你的策略贏得最終勝利！
+            </p>
+
+            <a href="rps.html" class="play-btn">
+                ▶ 開始遊玩
+            </a>
+
+        </div>
+
+        <!-- 擲骰子遊戲 -->
+        <div class="game-card">
+
+            <span class="game-icon">🎲</span>
+
+            <span class="tag">CHALLENGE 02</span>
+
+            <h3>擲雙骰子大對決</h3>
+
+            <p>
+                命運就在骰子之中！<br>
+                擲出兩顆骰子，比較雙方點數，
+                看看誰才是真正的骰王！
+            </p>
+
+            <a href="dice.html" class="play-btn">
+                ▶ 開始遊玩
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 MY GAMING BASE ｜ ALL RIGHTS RESERVED
+    <br><br>
+    POWERED BY YOUR GAMING SPIRIT ⚡
+</footer>
+
+</body>
+</html>
