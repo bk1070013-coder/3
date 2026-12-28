@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c"><meta name="description" content="黑金電競風格遊戲基地">
+<title>GOLDEN ARENA｜玩家的遊戲基地</title>
+<style>
+:root{--bg:#08090c;--panel:#111318;--panel2:#171a21;--line:rgba(220,178,83,.24);--gold:#e6bd68;--gold2:#fff0bd;--muted:#9295a0;--white:#f7f3e9;--green:#8ee0b1;--red:#ff8c82;--shadow:0 24px 70px rgba(0,0,0,.48)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(176,126,35,.20),transparent 42%),radial-gradient(circle at 5% 55%,rgba(130,94,32,.08),transparent 28%),var(--bg);line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:11px;color:var(--gold);box-shadow:inset 0 0 18px #d5a83a22,0 0 20px #d5a83a20}
+.back,.sound-toggle{border:1px solid var(--line);background:#ffffff08;color:var(--gold2);border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:700;cursor:pointer;transition:.2s}
+.back:hover,.sound-toggle:hover{background:#d5a83a18;border-color:var(--gold)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:900;text-transform:uppercase}
+.hero{text-align:center;padding:54px 0 34px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.18;letter-spacing:2px;margin:10px 0 12px;background:linear-gradient(110deg,#fff7df 10%,#d7a943 52%,#fff0bd 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 35px #d5a83a14}
+.hero p{color:var(--muted);margin:0}.status{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:#d6c18e;background:#d5a83a0b;font-size:12px;letter-spacing:1px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee0b1;box-shadow:0 0 12px #8ee0b1}
+.panel{background:linear-gradient(145deg,rgba(25,27,33,.96),rgba(13,15,19,.97));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.section-head h2{font-size:18px;margin:0;letter-spacing:1px}.section-head span{font-size:11px;color:var(--gold);letter-spacing:2px}
+.gold-btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(110deg,#9e7022,#f0ce7b 50%,#b4812b);color:#17130b;font-size:16px;font-weight:950;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 26px #d5a83a28;transition:transform .18s,filter .18s}
+.gold-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}.gold-btn:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.muted{color:var(--muted)}.code-panel{margin:28px 0 50px}.code-panel pre{white-space:pre;overflow:auto;padding:20px;border-radius:13px;background:#080a0e;border:1px solid #ffffff12;color:#e8dfc9;font:13px/1.75 Consolas,Monaco,monospace}.note{border-left:3px solid var(--gold);background:#d5a83a0b;padding:13px 16px;color:#c9c1ae;border-radius:0 10px 10px 0;font-size:13px}
+footer{text-align:center;color:#656873;font-size:11px;letter-spacing:2px;padding:28px 10px 38px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.enter{animation:rise .7s both}
+@media(max-width:650px){.topbar{padding:16px 0}.brand{font-size:13px}.hero{padding:38px 0 26px}.panel{border-radius:17px}.section-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.game-card{position:relative;overflow:hidden;padding:25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#1a1b20,#0d0f13);box-shadow:var(--shadow);transition:.28s}.game-card:hover{transform:translateY(-7px);border-color:#d8ad52;box-shadow:0 25px 65px #d5a83a19}.card-top{display:flex;justify-content:space-between;color:#9a8a67;font-size:10px;letter-spacing:2px}.live{color:var(--green)}.art{height:185px;display:grid;place-items:center;font-size:94px;color:var(--gold2);text-shadow:0 0 35px #d5a83a55;position:relative}.art:before{content:"";position:absolute;width:145px;height:145px;border-radius:50%;border:1px solid #d5a83a55;box-shadow:0 0 0 13px #d5a83a0a,0 0 55px #d5a83a14}.hand-art{font-size:100px}.dice-art{font-size:110px}.game-card h2{font-size:25px;margin:8px 0}.game-card p{color:var(--muted);min-height:52px;margin:0 0 23px}.play{display:flex;justify-content:space-between;align-items:center;text-decoration:none}.play span{font-size:20px}@media(max-width:700px){.games{grid-template-columns:1fr}.art{height:145px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="topbar"><div class="brand"><span class="brand-mark">◆</span> GOLDEN ARENA <span class="muted">/ 遊戲基地</span></div><span class="eyebrow">PLAYER LOUNGE</span></header>
+<section class="hero enter"><div class="eyebrow">WELCOME TO THE ARENA</div><h1>玩家的遊戲基地</h1><p>精準出招，掌握勝負。你的下一場對決即將開始。</p><div class="status">SYSTEM ONLINE　｜　所有系統運作正常</div></section>
+<main>
+<div class="section-head"><h2>選擇你的挑戰</h2><span>SELECT MISSION / 02</span></div>
+<div class="games">
+<article class="game-card enter"><div class="card-top"><span>MISSION 01</span><span class="live">● READY</span></div><div class="art hand-art">✊</div><div class="eyebrow">MIND GAME</div><h2>猜拳終極大對決</h2><p>讀懂對手的下一步，運用石頭、剪刀、布拿下勝利。</p><a class="gold-btn play" href="rps.html">進入競技場 <span>↗</span></a></article>
+<article class="game-card enter" style="animation-delay:.12s"><div class="card-top"><span>MISSION 02</span><span class="live">● READY</span></div><div class="art dice-art">⚄</div><div class="eyebrow">LUCKY ROLL</div><h2>擲雙骰子大對決</h2><p>交給命運決定！擲出兩顆骰子，挑戰最高點數紀錄。</p><a class="gold-btn play" href="dice.html">進入競技場 <span>↗</span></a></article>
+</div>
+</main>
+<footer>© 2026 GOLDEN ARENA　｜　PLAY WITH HONOR · WIN WITH STYLE</footer>
+</div>
+
+<script></script>
+</body></html>

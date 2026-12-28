@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c"><meta name="description" content="黑金電競風格遊戲基地">
+<title>猜拳終極大對決｜GOLDEN ARENA</title>
+<style>
+:root{--bg:#08090c;--panel:#111318;--panel2:#171a21;--line:rgba(220,178,83,.24);--gold:#e6bd68;--gold2:#fff0bd;--muted:#9295a0;--white:#f7f3e9;--green:#8ee0b1;--red:#ff8c82;--shadow:0 24px 70px rgba(0,0,0,.48)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% -15%,rgba(176,126,35,.20),transparent 42%),radial-gradient(circle at 5% 55%,rgba(130,94,32,.08),transparent 28%),var(--bg);line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit}.wrap{width:min(1080px,calc(100% - 36px));margin:auto;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:11px;color:var(--gold);box-shadow:inset 0 0 18px #d5a83a22,0 0 20px #d5a83a20}
+.back,.sound-toggle{border:1px solid var(--line);background:#ffffff08;color:var(--gold2);border-radius:999px;padding:9px 15px;text-decoration:none;font-weight:700;cursor:pointer;transition:.2s}
+.back:hover,.sound-toggle:hover{background:#d5a83a18;border-color:var(--gold)}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:900;text-transform:uppercase}
+.hero{text-align:center;padding:54px 0 34px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.18;letter-spacing:2px;margin:10px 0 12px;background:linear-gradient(110deg,#fff7df 10%,#d7a943 52%,#fff0bd 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 35px #d5a83a14}
+.hero p{color:var(--muted);margin:0}.status{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:#d6c18e;background:#d5a83a0b;font-size:12px;letter-spacing:1px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ee0b1;box-shadow:0 0 12px #8ee0b1}
+.panel{background:linear-gradient(145deg,rgba(25,27,33,.96),rgba(13,15,19,.97));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.65}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.section-head h2{font-size:18px;margin:0;letter-spacing:1px}.section-head span{font-size:11px;color:var(--gold);letter-spacing:2px}
+.gold-btn{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(110deg,#9e7022,#f0ce7b 50%,#b4812b);color:#17130b;font-size:16px;font-weight:950;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 26px #d5a83a28;transition:transform .18s,filter .18s}
+.gold-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}.gold-btn:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.muted{color:var(--muted)}.code-panel{margin:28px 0 50px}.code-panel pre{white-space:pre;overflow:auto;padding:20px;border-radius:13px;background:#080a0e;border:1px solid #ffffff12;color:#e8dfc9;font:13px/1.75 Consolas,Monaco,monospace}.note{border-left:3px solid var(--gold);background:#d5a83a0b;padding:13px 16px;color:#c9c1ae;border-radius:0 10px 10px 0;font-size:13px}
+footer{text-align:center;color:#656873;font-size:11px;letter-spacing:2px;padding:28px 10px 38px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}.enter{animation:rise .7s both}
+@media(max-width:650px){.topbar{padding:16px 0}.brand{font-size:13px}.hero{padding:38px 0 26px}.panel{border-radius:17px}.section-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.fighters{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;text-align:center}.fighter{padding:18px 8px;background:#080a0e88;border:1px solid #ffffff0c;border-radius:18px}.avatar{width:112px;height:112px;margin:0 auto 12px}.avatar svg{width:100%;height:100%;filter:drop-shadow(0 0 15px #d5a83a2c)}.fighter-label{font-size:10px;color:var(--gold);letter-spacing:2px}.fighter h3{margin:2px 0 6px;font-size:17px}.choice{height:70px;display:grid;place-items:center;font-size:52px;color:var(--gold2);text-shadow:0 0 22px #d5a83a55}.choice-name{font-size:12px;color:var(--muted)}.versus{color:var(--gold);font-size:25px;font-weight:1000;text-align:center}.versus i{display:block;font-style:normal;font-size:18px;color:#94702f}.prompt{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:12px;text-align:center;background:#d5a83a0b;color:var(--gold2);font-weight:800;min-height:58px}.move-head{margin:10px 0 13px}.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.move-btn{padding:17px 8px;background:linear-gradient(145deg,#1b1d23,#101216);border:1px solid var(--line);border-radius:14px;color:var(--white);cursor:pointer;transition:.2s}.move-btn:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 30px #d5a83a16}.move-btn span{display:block;font-size:36px;color:var(--gold2)}.move-btn b{display:block;margin:5px}.move-btn small{color:#93845f;font-size:9px;letter-spacing:2px}.scoreline{display:flex;justify-content:space-around;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.scoreline div{text-align:center}.scoreline small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}.scoreline b{font-size:23px;color:var(--gold2)}.fighter.pulse .avatar{animation:avatarPulse .42s ease}@keyframes avatarPulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 22px #e6bd68)}}.win-glow{border-color:#d9b65e!important;box-shadow:0 0 28px #d5a83a26}.lose-glow{border-color:#a65a52!important}@media(max-width:600px){.fighters{gap:7px}.avatar{width:82px;height:82px}.choice{font-size:42px;height:58px}.versus{font-size:18px}.scoreline{flex-wrap:wrap}.scoreline div{min-width:25%}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="topbar"><div class="brand"><span class="brand-mark">◆</span> GOLDEN ARENA</div><a class="back" href="index.html">← 返回遊戲基地</a></header>
+<section class="hero"><div class="eyebrow">MISSION 01 / MIND GAME</div><h1>猜拳終極大對決</h1><p>觀察、判斷、出招。用你的策略擊敗 AI 對手。</p></section>
+<main class="panel enter">
+<div class="section-head"><h2>對戰競技場</h2><span>ROUND <b id="round">00</b></span></div>
+<div class="fighters">
+<div class="fighter"><div class="avatar"><svg viewBox="0 0 160 160" role="img" aria-label="玩家角色頭像"><defs><linearGradient id="pg" x2="1" y2="1"><stop stop-color="#ffe5a0"/><stop offset="1" stop-color="#a97824"/></linearGradient></defs><circle cx="80" cy="80" r="76" fill="#17130d" stroke="#d8ad52" stroke-width="3"/><path d="M25 142Q31 103 80 101Q129 103 135 142" fill="url(#pg)" opacity=".9"/><path d="M43 68Q38 24 81 23Q125 25 117 74L105 58Q82 42 55 61Z" fill="#24252b" stroke="#f4d58e" stroke-width="3"/><ellipse cx="80" cy="77" rx="31" ry="37" fill="#e8bd85"/><path d="M49 70Q60 55 80 57Q101 55 111 71" fill="none" stroke="#29221a" stroke-width="7"/><path d="M65 80h8m14 0h8" stroke="#29221a" stroke-width="4" stroke-linecap="round"/><path d="M73 96q7 6 14 0" fill="none" stroke="#8e4d36" stroke-width="3" stroke-linecap="round"/><path d="M48 119l32 18 32-18" fill="none" stroke="#fff0bd" stroke-width="3"/></svg></div><div class="fighter-label">PLAYER 01</div><h3>你</h3><div class="choice" id="player-choice">?</div><div class="choice-name" id="player-name">等待出招</div></div>
+<div class="versus"><span>VS</span><i>✦</i></div>
+<div class="fighter"><div class="avatar"><svg viewBox="0 0 160 160" role="img" aria-label="電腦對手角色頭像"><defs><linearGradient id="ag" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#9e7022"/></linearGradient></defs><circle cx="80" cy="80" r="76" fill="#111318" stroke="#d8ad52" stroke-width="3"/><path d="M80 22L125 47V104L80 138 35 104V47Z" fill="#28231a" stroke="url(#ag)" stroke-width="3"/><path d="M52 67L80 51 108 67V94L80 111 52 94Z" fill="#0b0d12" stroke="#e6bd68" stroke-width="3"/><path d="M61 77h13m12 0h13" stroke="#f3d27e" stroke-width="6" stroke-linecap="round"/><path d="M67 94h26" stroke="#b98735" stroke-width="3" stroke-linecap="round"/><path d="M80 22V9m-35 28L35 26m80 11 10-11" stroke="#e6bd68" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="22" r="5" fill="#fff0bd"/></svg></div><div class="fighter-label">CPU / BOSS</div><h3>GOLDEN AI</h3><div class="choice" id="computer-choice">?</div><div class="choice-name" id="computer-name">正在待命</div></div>
+</div>
+<div class="prompt" id="result" aria-live="polite">選擇你的招式，開始這場對決。</div>
+<div class="section-head move-head"><h2>選擇你的招式</h2><span>MAKE YOUR MOVE</span></div>
+<div class="moves">
+<button class="move-btn" data-choice="剪刀"><span>✌</span><b>剪刀</b><small>SCISSORS</small></button>
+<button class="move-btn" data-choice="石頭"><span>✊</span><b>石頭</b><small>ROCK</small></button>
+<button class="move-btn" data-choice="布"><span>✋</span><b>布</b><small>PAPER</small></button>
+</div>
+<div class="scoreline"><div><small>PLAYER WINS</small><b id="wins">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>CPU WINS</small><b id="losses">0</b></div><button class="sound-toggle" id="soundToggle" type="button">♪ 音效：開</button></div>
+</main>
+<section class="panel code-panel"><div class="section-head"><h2>Python 程式邏輯</h2><span>LEARN THE RULES</span></div>
+<p class="muted">電腦從三種拳種中隨機選擇，再依照猜拳規則比較雙方結果。</p>
+<pre><code>import random
+
+choices = ["剪刀", "石頭", "布"]
+player = input("請輸入你要出的拳：")
+computer = random.choice(choices)
+
+if player == computer:
+    print("結果：平手！")
+elif (player == "剪刀" and computer == "布") or \
+     (player == "石頭" and computer == "剪刀") or \
+     (player == "布" and computer == "石頭"):
+    print("結果：恭喜你贏了！")
+elif player in choices:
+    print("結果：電腦贏了，再接再厲！")
+else:
+    print("輸入錯誤，請重新輸入。")</code></pre>
+<div class="note">💡 <b>講解重點：</b> <code>random.choice(choices)</code> 會隨機挑選一個元素；<code>if / elif / else</code> 依序判斷平手、玩家獲勝、電腦獲勝或輸入錯誤。</div></section>
+<footer>© 2026 GOLDEN ARENA　｜　PLAY WITH HONOR · WIN WITH STYLE</footer>
+</div>
+
+<script>
+const choices=['剪刀','石頭','布'];
+const symbols={剪刀:'✌',石頭:'✊',布:'✋'};
+let wins=0,draws=0,losses=0,round=0,soundOn=true,audioCtx=null;
+function tone(freq,duration=.12,type='sine',gain=.045){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function playSound(result){if(result==='win'){tone(523,.13);setTimeout(()=>tone(659,.14),100);setTimeout(()=>tone(784,.22),210)}else if(result==='lose'){tone(260,.2,'triangle');setTimeout(()=>tone(190,.25,'triangle'),140)}else{tone(440,.16)}}
+document.querySelectorAll('.move-btn').forEach(btn=>btn.addEventListener('click',()=>playGame(btn.dataset.choice)));
+function playGame(player){
+ const cpu=choices[Math.floor(Math.random()*3)];round++;
+ let result;
+ if(player===cpu){draws++;result='draw'}else if((player==='剪刀'&&cpu==='布')||(player==='石頭'&&cpu==='剪刀')||(player==='布'&&cpu==='石頭')){wins++;result='win'}else{losses++;result='lose'}
+ document.getElementById('round').textContent=String(round).padStart(2,'0');
+ document.getElementById('player-choice').textContent=symbols[player];document.getElementById('computer-choice').textContent=symbols[cpu];
+ document.getElementById('player-name').textContent=player;document.getElementById('computer-name').textContent=cpu;
+ const messages={win:'✦ 勝利！這一回合由你拿下！',lose:'CPU 獲勝！調整策略，再挑戰一次。',draw:'平手！雙方實力不相上下。'};
+ const prompt=document.getElementById('result');prompt.textContent=messages[result];prompt.style.color=result==='win'?'var(--green)':result==='lose'?'var(--red)':'var(--gold2)';
+ document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses;
+ document.querySelectorAll('.fighter').forEach(el=>{el.classList.remove('pulse','win-glow','lose-glow');void el.offsetWidth;el.classList.add('pulse')});
+ document.querySelectorAll('.fighter')[0].classList.add(result==='win'?'win-glow':result==='lose'?'lose-glow':'');
+ document.querySelectorAll('.fighter')[1].classList.add(result==='lose'?'win-glow':result==='win'?'lose-glow':'');
+ playSound(result);
+}
+document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ 音效：開':'♪ 音效：關';if(soundOn)tone(660)});
+</script>
+</body></html>
