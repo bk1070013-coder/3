@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#08090c"><meta name="description" content="黑金電競風格遊戲基地">
 <title>猜拳終極大對決｜GOLDEN ARENA</title>
 <style>
@@ -49,7 +50,7 @@ footer{text-align:center;color:#656873;font-size:11px;letter-spacing:2px;padding
 <button class="move-btn" data-choice="石頭"><span>✊</span><b>石頭</b><small>ROCK</small></button>
 <button class="move-btn" data-choice="布"><span>✋</span><b>布</b><small>PAPER</small></button>
 </div>
-<div class="scoreline"><div><small>PLAYER WINS</small><b id="wins">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>CPU WINS</small><b id="losses">0</b></div><button class="sound-toggle" id="soundToggle" type="button">♪ 音效：開</button></div>
+<div class="scoreline"><div><small>PLAYER WINS</small><b id="wins">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>CPU WINS</small><b id="losses">0</b></div><button class="sound-toggle" id="resetButton" type="button" aria-label="重置猜拳紀錄">↻ 重置</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 音效：開</button></div>
 </main>
 <section class="panel code-panel"><div class="section-head"><h2>Python 程式邏輯</h2><span>LEARN THE RULES</span></div>
 <p class="muted">電腦從三種拳種中隨機選擇，再依照猜拳規則比較雙方結果。</p>
@@ -77,6 +78,11 @@ else:
 const choices=['剪刀','石頭','布'];
 const symbols={剪刀:'✌',石頭:'✊',布:'✋'};
 let wins=0,draws=0,losses=0,round=0,soundOn=true,audioCtx=null;
+const rpsStateKey='goldenArena.rps';
+function loadRpsState(){try{const saved=JSON.parse(localStorage.getItem(rpsStateKey));if(saved&&[saved.wins,saved.draws,saved.losses,saved.round].every(Number.isFinite)){wins=saved.wins;draws=saved.draws;losses=saved.losses;round=saved.round}}catch(e){}}
+function saveRpsState(){try{localStorage.setItem(rpsStateKey,JSON.stringify({wins,draws,losses,round}))}catch(e){}}
+function renderRpsState(){document.getElementById('round').textContent=String(round).padStart(2,'0');document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses}
+loadRpsState();renderRpsState();
 function tone(freq,duration=.12,type='sine',gain=.045){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
 function playSound(result){if(result==='win'){tone(523,.13);setTimeout(()=>tone(659,.14),100);setTimeout(()=>tone(784,.22),210)}else if(result==='lose'){tone(260,.2,'triangle');setTimeout(()=>tone(190,.25,'triangle'),140)}else{tone(440,.16)}}
 document.querySelectorAll('.move-btn').forEach(btn=>btn.addEventListener('click',()=>playGame(btn.dataset.choice)));
@@ -91,10 +97,12 @@ function playGame(player){
  const prompt=document.getElementById('result');prompt.textContent=messages[result];prompt.style.color=result==='win'?'var(--green)':result==='lose'?'var(--red)':'var(--gold2)';
  document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses;
  document.querySelectorAll('.fighter').forEach(el=>{el.classList.remove('pulse','win-glow','lose-glow');void el.offsetWidth;el.classList.add('pulse')});
- document.querySelectorAll('.fighter')[0].classList.add(result==='win'?'win-glow':result==='lose'?'lose-glow':'');
- document.querySelectorAll('.fighter')[1].classList.add(result==='lose'?'win-glow':result==='win'?'lose-glow':'');
+ if(result==='win'){document.querySelectorAll('.fighter')[0].classList.add('win-glow');document.querySelectorAll('.fighter')[1].classList.add('lose-glow')}
+ else if(result==='lose'){document.querySelectorAll('.fighter')[0].classList.add('lose-glow');document.querySelectorAll('.fighter')[1].classList.add('win-glow')}
+ saveRpsState();
  playSound(result);
 }
-document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ 音效：開':'♪ 音效：關';if(soundOn)tone(660)});
+document.getElementById('resetButton').addEventListener('click',()=>{wins=0;draws=0;losses=0;round=0;saveRpsState();renderRpsState();document.getElementById('result').textContent='紀錄已重置。選擇你的招式，開始新對決。';document.querySelectorAll('.fighter').forEach(el=>el.classList.remove('pulse','win-glow','lose-glow'))});
+document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ 音效：開':'♪ 音效：關';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)tone(660)});
 </script>
 </body></html>

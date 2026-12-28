@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#08090c"><meta name="description" content="黑金電競風格遊戲基地">
 <title>擲雙骰子大對決｜GOLDEN ARENA</title>
 <style>
@@ -44,7 +45,7 @@ footer{text-align:center;color:#656873;font-size:11px;letter-spacing:2px;padding
 </div>
 <button class="gold-btn roll-btn" id="rollButton">🎲　立即擲出雙骰</button>
 <div class="result-banner" id="result-text" aria-live="polite">準備好了嗎？按下按鈕開始對決。</div>
-<div class="scoreline"><div><small>PLAYER WINS</small><b id="wins">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>CPU WINS</small><b id="losses">0</b></div><button class="sound-toggle" id="soundToggle">♪ 音效：開</button></div>
+<div class="scoreline"><div><small>PLAYER WINS</small><b id="wins">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>CPU WINS</small><b id="losses">0</b></div><div><small>BEST ROLL</small><b id="best">—</b></div><button class="sound-toggle" id="resetButton" type="button" aria-label="重置骰子紀錄">↻ 重置</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 音效：開</button></div>
 </main>
 <section class="panel code-panel"><div class="section-head"><h2>Python 程式邏輯</h2><span>LEARN THE RULES</span></div>
 <p class="muted">玩家與電腦各擲兩顆六面骰，計算總和後比較大小。</p>
@@ -71,7 +72,12 @@ else:
 </div>
 
 <script>
-const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let round=0,wins=0,draws=0,losses=0,soundOn=true,audioCtx=null,busy=false;
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let round=0,wins=0,draws=0,losses=0,best=null,soundOn=true,audioCtx=null,busy=false;
+const diceStateKey='goldenArena.dice';
+function loadDiceState(){try{const saved=JSON.parse(localStorage.getItem(diceStateKey));if(saved&&[saved.wins,saved.draws,saved.losses,saved.round].every(Number.isFinite)){wins=saved.wins;draws=saved.draws;losses=saved.losses;round=saved.round;best=Number.isFinite(saved.best)?saved.best:null}}catch(e){}}
+function saveDiceState(){try{localStorage.setItem(diceStateKey,JSON.stringify({wins,draws,losses,round,best}))}catch(e){}}
+function renderDiceState(){document.getElementById('round').textContent=String(round).padStart(2,'0');document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses;document.getElementById('best').textContent=best??'—'}
+loadDiceState();renderDiceState();
 function tone(freq,duration=.13,type='sine',gain=.045){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
 function playOutcome(kind){if(kind==='win'){tone(523);setTimeout(()=>tone(659),100);setTimeout(()=>tone(784,.25),210)}else if(kind==='lose'){tone(220,.28,'triangle')}else{tone(440,.18)}}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -80,16 +86,17 @@ async function rollDualDice(){
  const pBox=document.getElementById('player-box'),cBox=document.getElementById('cpu-box');pBox.classList.add('rolling');cBox.classList.add('rolling');
  const p=[1,2].map(()=>Math.floor(Math.random()*6)+1),c=[1,2].map(()=>Math.floor(Math.random()*6)+1);
  for(let i=0;i<5;i++){document.getElementById('player-dice').innerHTML=`<span>${faces[Math.floor(Math.random()*6)]}</span><span>${faces[Math.floor(Math.random()*6)]}</span>`;document.getElementById('comp-dice').innerHTML=`<span>${faces[Math.floor(Math.random()*6)]}</span><span>${faces[Math.floor(Math.random()*6)]}</span>`;tone(320+i*35,.045,'square',.018);await wait(105)}
- pBox.classList.remove('rolling');cBox.classList.remove('rolling');const ps=p[0]+p[1],cs=c[0]+c[1];round++;
+ pBox.classList.remove('rolling');cBox.classList.remove('rolling'); const ps=p[0]+p[1],cs=c[0]+c[1];round++;if(best===null||ps>best)best=ps;
  document.getElementById('round').textContent=String(round).padStart(2,'0');
  document.getElementById('player-dice').innerHTML=p.map(n=>`<span>${faces[n-1]}</span>`).join('');document.getElementById('comp-dice').innerHTML=c.map(n=>`<span>${faces[n-1]}</span>`).join('');
  document.getElementById('player-total').textContent=`總點數：${ps} 點（${p[0]} + ${p[1]}）`;document.getElementById('comp-total').textContent=`總點數：${cs} 點（${c[0]} + ${c[1]}）`;
  pBox.classList.remove('winner');cBox.classList.remove('winner');let kind,msg;
  if(ps>cs){wins++;kind='win';msg=`✦ 你贏了！ ${ps} 點勝過 ${cs} 點。`;pBox.classList.add('winner')}else if(ps<cs){losses++;kind='lose';msg=`CPU 獲勝！ ${cs} 點勝過 ${ps} 點。`;cBox.classList.add('winner')}else{draws++;kind='draw';msg=`平手！雙方都是 ${ps} 點。`}
  const result=document.getElementById('result-text');result.textContent=msg;result.style.color=kind==='win'?'var(--green)':kind==='lose'?'var(--red)':'var(--gold2)';
- document.getElementById('wins').textContent=wins;document.getElementById('draws').textContent=draws;document.getElementById('losses').textContent=losses;playOutcome(kind);btn.disabled=false;btn.textContent='🎲　再擲一次';busy=false;
+ saveDiceState();renderDiceState();playOutcome(kind);btn.disabled=false;btn.textContent='🎲　再擲一次';busy=false;
 }
 document.getElementById('rollButton').addEventListener('click',rollDualDice);
-document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ 音效：開':'♪ 音效：關';if(soundOn)tone(660)});
+document.getElementById('resetButton').addEventListener('click',()=>{wins=0;draws=0;losses=0;round=0;best=null;saveDiceState();renderDiceState();document.getElementById('result-text').textContent='紀錄已重置。準備好了嗎？按下按鈕開始對決。';document.getElementById('player-box').classList.remove('winner','rolling');document.getElementById('cpu-box').classList.remove('winner','rolling')});
+document.getElementById('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ 音效：開':'♪ 音效：關';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)tone(660)});
 </script>
 </body></html>
